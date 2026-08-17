@@ -66,6 +66,9 @@ class FAISSVectorStore(BaseVectorStore):
         if query.shape[1] != self._dimension:
             raise ValueError("Query dimension does not match index dimension.")
 
+        if self._index.ntotal == 0:
+            return []
+
         faiss.normalize_L2(query)
 
         search_k = self._index.ntotal if document_id is not None else k

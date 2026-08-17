@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from dotenv import load_dotenv
 import logging
 from openai import OpenAI
+import os
 
 load_dotenv(override=True)
 
@@ -54,12 +55,19 @@ async def lifespan(app: FastAPI):
         vector_store=vector_store,
         document_store=document_store,
     )
-
+        
     app.state.container = container
 
     yield
 
     # Shutdown code here
+cors_origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://localhost:5174",
+    ).split(",")
+]
 
 app = FastAPI(
     lifespan=lifespan,
@@ -74,10 +82,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "https://rag-framework-explorer.vercel.app",
-    ],
+    allow_origins=cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

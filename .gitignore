@@ -1,0 +1,25 @@
+# Environment / secrets
+.env
+.env.local
+.env.production
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+*.egg-info/
+.vscode/
+
+# Node
+frontend/node_modules/
+
+# Generated / runtime data
+data/
+
+# OS
+.DS_Store
+frontend/.DS_Store
